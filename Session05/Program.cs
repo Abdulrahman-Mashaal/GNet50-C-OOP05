@@ -14,9 +14,10 @@ namespace Session05
             Console.WriteLine(doubleLine);
             Console.WriteLine();
 
-            // 5) Static Constructor: it is never called here. Reading the counter is the first use
+            // 5) Static Constructor: it is never called here. Calling the static method is the first use
             //    of the Shipment class, so the runtime runs the static constructor just before it
-            int totalBeforeCreation = Shipment.TotalShipmentsCreated;
+            // 6) Static Method: called by the class name, no Shipment object exists yet
+            int totalBeforeCreation = Shipment.GetTotalShipmentsCreated();
             Console.WriteLine();
 
             // 4) Static Field: the counter belongs to the class, so it can be read
@@ -48,7 +49,7 @@ namespace Session05
 
             // Three objects of different types increased the same shared counter
             Console.WriteLine();
-            Console.WriteLine($"Total Shipments Created : {Shipment.TotalShipmentsCreated}");
+            Console.WriteLine($"Total Shipments Created : {Shipment.GetTotalShipmentsCreated()}");
             Console.WriteLine();
 
             // d) Add all shipments to the DeliveryCenter

@@ -145,6 +145,19 @@ namespace Session05.Practical
 
         #endregion
 
+        #region Static Methods
+
+        // static -> called by the class name, no Shipment object is needed:
+        // Shipment.GetTotalShipmentsCreated()
+        // It can use static members only. Weight, for example, belongs to one object:
+        // return Weight;   // compile error CS0120
+        public static int GetTotalShipmentsCreated()
+        {
+            return TotalShipmentsCreated;
+        }
+
+        #endregion
+
         #region Methods
 
         // Updates the fee only when newFee > 0
