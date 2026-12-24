@@ -224,6 +224,9 @@ namespace Session05
             Console.WriteLine();
             standard.UpdateTrackingStatus("Delivered");
             Console.WriteLine($"{standard.TrackingCode} Is Delivered : {standard.IsDelivered()}");
+
+            Console.WriteLine();
+            DeliveryUtilities.PrintSystemTitle("Assignment Completed");
         }
     }
 }
