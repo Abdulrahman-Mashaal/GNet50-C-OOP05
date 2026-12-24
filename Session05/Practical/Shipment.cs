@@ -36,6 +36,7 @@ namespace Session05.Practical
             _description = "Unknown";
             _weight = 1;
             _deliveryFee = 50;
+            _destination = new DeliveryAddress("Unknown", "Unknown", 0);
 
             // Assign through the properties so the validation rules apply
             TrackingCode = trackingCode;
@@ -94,13 +95,17 @@ namespace Session05.Practical
             }
         }
 
-        // Composition: every shipment owns exactly one DeliveryAddress.
-        // DeliveryAddress is a struct, so its value is stored inside the shipment itself:
-        // it is never shared with another shipment and it is destroyed with its shipment
+        // Every shipment has a DeliveryAddress.
+        // DeliveryAddress is a class, so the shipment stores a reference to the address object.
+        // Cannot be null -> keep previous valid value
         public DeliveryAddress Destination
         {
             get { return _destination; }
-            set { _destination = value; }
+            set
+            {
+                if (value != null)
+                    _destination = value;
+            }
         }
 
         // Abstract property: no body here, every shipment type calculates its own cost.
@@ -152,6 +157,16 @@ namespace Session05.Practical
         // each shipment type creates a new object of its own type.
         // Compare with: Shipment shipment2 = shipment1;   // copies the reference only, no new object
         public abstract Shipment CopyShipment();
+
+        // Shallow copy: MemberwiseClone() creates a new object of the same real type
+        // and copies every field as it is:
+        // value types (Weight, DeliveryFee) -> the value is copied
+        // reference types (Destination)     -> only the reference is copied,
+        // so both shipments share the same DeliveryAddress object
+        public Shipment ShallowCopy()
+        {
+            return (Shipment)this.MemberwiseClone();
+        }
 
         #endregion
     }

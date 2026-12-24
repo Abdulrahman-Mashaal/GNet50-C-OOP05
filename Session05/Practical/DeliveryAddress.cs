@@ -1,6 +1,9 @@
 ﻿namespace Session05.Practical
 {
-    public struct DeliveryAddress
+    // class (reference type) -> a shipment stores a reference to its address object,
+    // so two shipments can point to the same address (Shallow Copy).
+    // It was a struct before: a struct is always copied by value and can never be shared
+    public class DeliveryAddress
     {
         public string City;
         public string Street;

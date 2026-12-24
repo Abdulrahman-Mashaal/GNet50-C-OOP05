@@ -7,6 +7,7 @@ namespace Session05
         static void Main(string[] args)
         {
             string doubleLine = new string('=', 42);
+            string singleLine = new string('-', 42);
 
             // a) Create one StandardShipment
             StandardShipment standard = new StandardShipment(
@@ -114,6 +115,31 @@ namespace Session05
             copiedShipment.Description = "Tablet";
             Console.WriteLine($"Original Description : {shipment1.Description}");
             Console.WriteLine($"Copied Description   : {copiedShipment.Description}");
+
+            // 2) Shallow Copy: a new Shipment object that shares the same DeliveryAddress
+            Console.WriteLine();
+            Console.WriteLine(singleLine);
+            Console.WriteLine("Shallow Copy");
+            Console.WriteLine(singleLine);
+            Console.WriteLine();
+
+            Shipment shallowCopy = shipment1.ShallowCopy();
+
+            Console.WriteLine($"Original Shipment Address : {shipment1.Destination.City}");
+            Console.WriteLine($"Copied Shipment Address   : {shallowCopy.Destination.City}");
+            Console.WriteLine();
+
+            // The address object is shared -> the original shipment is affected too
+            Console.WriteLine("Changing copied shipment address...");
+            shallowCopy.Destination.City = "Giza";
+            Console.WriteLine();
+            Console.WriteLine($"Original Shipment Address : {shipment1.Destination.City}");
+            Console.WriteLine($"Copied Shipment Address   : {shallowCopy.Destination.City}");
+            Console.WriteLine();
+
+            // Two different shipments, one address
+            Console.WriteLine($"Same Shipment Object        : {ReferenceEquals(shipment1, shallowCopy)}");
+            Console.WriteLine($"Same DeliveryAddress Object : {ReferenceEquals(shipment1.Destination, shallowCopy.Destination)}");
         }
     }
 }
