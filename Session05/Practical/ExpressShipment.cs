@@ -16,7 +16,7 @@ namespace Session05.Practical
             : base(trackingCode, description, weight, deliveryFee, destination)
         {
             ExtraFee = extraFee;
-            // Starting status, the same as the sentence in GetTrackingStatus()
+            // Starting status, GetTrackingStatus() builds its sentence from it
             TrackingStatus = "Out For Delivery";
         }
 
@@ -58,12 +58,6 @@ namespace Session05.Practical
             Console.WriteLine($"Tracking Code : {TrackingCode}");
             Console.WriteLine($"Extra Fee     : {ExtraFee} EGP");
             Console.WriteLine($"Estimated Cost: {EstimatedCost} EGP");
-        }
-
-        // Implements ITrackable: an express shipment is already on its way
-        public string GetTrackingStatus()
-        {
-            return $"Shipment {TrackingCode} is Out for Delivery.";
         }
 
         // Implements IInsurable: 8% of EstimatedCost

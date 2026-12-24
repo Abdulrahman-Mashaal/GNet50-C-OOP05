@@ -11,7 +11,7 @@ namespace Session05.Practical
         public CompletedShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination)
             : base(trackingCode, description, weight, deliveryFee, destination)
         {
-            // Starting status, the same as the sentence in GetTrackingStatus()
+            // Starting status, GetTrackingStatus() builds its sentence from it
             TrackingStatus = "Delivered";
         }
 
@@ -42,12 +42,6 @@ namespace Session05.Practical
             Console.WriteLine($"Tracking Code : {TrackingCode}");
             Console.WriteLine($"Description   : {Description}");
             Console.WriteLine($"Estimated Cost: {EstimatedCost} EGP");
-        }
-
-        // Implements ITrackable: a completed shipment has always been delivered
-        public string GetTrackingStatus()
-        {
-            return $"Shipment {TrackingCode} has been Delivered.";
         }
 
         // Implements the abstract method: a new CompletedShipment with the same data

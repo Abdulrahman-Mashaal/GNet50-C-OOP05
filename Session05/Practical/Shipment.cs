@@ -6,7 +6,11 @@ namespace Session05.Practical
     // Only child classes (Standard / Express / International ...) create objects,
     // and they all inherit the shared data and validation rules below.
     // A Shipment reference can still point to any child object (DeliveryCenter, DeliveryHelper)
-    public abstract class Shipment
+    //
+    // partial -> the class is split into two files that the compiler merges into one class:
+    // Shipment.cs          : main members, constructors, cost, printing, copying
+    // Shipment.Tracking.cs : tracking status and tracking methods
+    public abstract partial class Shipment
     {
         #region Static Fields
 
@@ -24,7 +28,6 @@ namespace Session05.Practical
         private decimal _weight;
         private decimal _deliveryFee;
         private DeliveryAddress _destination;
-        private string _trackingStatus;
         #endregion
 
         #region Constructors
@@ -134,19 +137,6 @@ namespace Session05.Practical
             }
         }
 
-        // Current status: "Ready", "In Transit", "Out For Delivery" or "Delivered".
-        // protected setter -> child classes can set their starting status,
-        // other code changes it through UpdateTrackingStatus()
-        public string TrackingStatus
-        {
-            get { return _trackingStatus; }
-            protected set
-            {
-                if (!string.IsNullOrWhiteSpace(value))
-                    _trackingStatus = value;
-            }
-        }
-
         // Abstract property: no body here, every shipment type calculates its own cost.
         // A child class that does not override it will not compile (CS0534)
         public abstract decimal EstimatedCost { get; }
@@ -180,12 +170,6 @@ namespace Session05.Practical
         {
             if (newFee > 0)
                 DeliveryFee = newFee;
-        }
-
-        // Changes the tracking status; an empty status is ignored
-        public void UpdateTrackingStatus(string newStatus)
-        {
-            TrackingStatus = newStatus;
         }
 
         // Method overloading: same name, different parameter lists.

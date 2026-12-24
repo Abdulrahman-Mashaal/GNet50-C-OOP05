@@ -21,7 +21,7 @@ namespace Session05.Practical
             _destinationCountry = "Unknown";   // valid default
             DestinationCountry = destinationCountry;
             CustomsFee = customsFee;
-            // Starting status, the same as the sentence in GetTrackingStatus()
+            // Starting status, GetTrackingStatus() builds its sentence from it
             TrackingStatus = "Delivered";
         }
 
@@ -74,12 +74,6 @@ namespace Session05.Practical
             Console.WriteLine($"Tracking Code       : {TrackingCode}");
             Console.WriteLine($"Destination Country : {DestinationCountry}");
             Console.WriteLine($"Estimated Cost      : {EstimatedCost} EGP");
-        }
-
-        // Implements ITrackable: the international shipment has reached its destination
-        public string GetTrackingStatus()
-        {
-            return $"Shipment {TrackingCode} has been Delivered.";
         }
 
         // Implements IInsurable: 12% of EstimatedCost

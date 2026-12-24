@@ -42,12 +42,6 @@ namespace Session05.Practical
             Console.WriteLine($"Estimated Cost: {EstimatedCost} EGP");
         }
 
-        // Implements ITrackable: a standard shipment is ready and waiting to be picked up
-        public string GetTrackingStatus()
-        {
-            return $"Shipment {TrackingCode} is Ready.";
-        }
-
         // Implements IInsurable: 5% of EstimatedCost
         public decimal CalculateInsurance()
         {
