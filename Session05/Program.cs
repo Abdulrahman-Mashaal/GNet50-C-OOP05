@@ -9,20 +9,37 @@ namespace Session05
             string doubleLine = new string('=', 42);
             string singleLine = new string('-', 42);
 
+            // 4) Static Field: the counter belongs to the class, so it can be read
+            //    by the class name even before any shipment object exists
+            Console.WriteLine(doubleLine);
+            Console.WriteLine("Creating Shipments...");
+            Console.WriteLine(doubleLine);
+            Console.WriteLine();
+            Console.WriteLine($"Total Shipments Created : {Shipment.TotalShipmentsCreated}");
+            Console.WriteLine();
+
             // a) Create one StandardShipment
             StandardShipment standard = new StandardShipment(
                 "SH001", "Laptop", 3, 80,
                 new DeliveryAddress("Cairo", "Tahrir Street", 10));
+            Console.WriteLine("Standard Shipment Created");
 
             // b) Create one ExpressShipment
             ExpressShipment express = new ExpressShipment(
                 "SH002", "Mobile Phone", 2, 60,
                 new DeliveryAddress("Giza", "Haram Street", 25), 30);
+            Console.WriteLine("Express Shipment Created");
 
             // c) Create one InternationalShipment
             InternationalShipment international = new InternationalShipment(
                 "SH003", "Television", 8, 120,
                 new DeliveryAddress("Berlin", "Main Street", 7), "Germany", 100);
+            Console.WriteLine("International Shipment Created");
+
+            // Three objects of different types increased the same shared counter
+            Console.WriteLine();
+            Console.WriteLine($"Total Shipments Created : {Shipment.TotalShipmentsCreated}");
+            Console.WriteLine();
 
             // d) Add all shipments to the DeliveryCenter
             DeliveryCenter center = new DeliveryCenter("Cairo Delivery Center");

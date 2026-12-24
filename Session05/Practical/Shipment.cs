@@ -8,6 +8,15 @@ namespace Session05.Practical
     // A Shipment reference can still point to any child object (DeliveryCenter, DeliveryHelper)
     public abstract class Shipment
     {
+        #region Static Fields
+
+        // static -> belongs to the Shipment class, not to one object:
+        // there is only one copy, shared between all shipments of every type.
+        // Accessed by the class name: Shipment.TotalShipmentsCreated
+        public static int TotalShipmentsCreated = 0;
+
+        #endregion
+
         #region Private Fields
         private string _trackingCode;
         private string _description;
@@ -44,6 +53,11 @@ namespace Session05.Practical
             Weight = weight;
             DeliveryFee = deliveryFee;
             Destination = destination;
+
+            // Every shipment type reaches this constructor through base(...), and Constructor 1
+            // reaches it through this(...), so each new shipment is counted exactly once.
+            // MemberwiseClone() does not run constructors, so ShallowCopy() and DeepCopy() are not counted
+            TotalShipmentsCreated++;
         }
 
         #endregion
