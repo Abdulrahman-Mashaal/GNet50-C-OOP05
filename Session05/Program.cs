@@ -6,12 +6,7 @@ namespace Session05
     {
         static void Main(string[] args)
         {
-            string doubleLine = new string('=', 42);
-            string singleLine = new string('-', 42);
-
-            Console.WriteLine(doubleLine);
-            Console.WriteLine("Smart Delivery Management System");
-            Console.WriteLine(doubleLine);
+            DeliveryUtilities.PrintSystemTitle("Smart Delivery Management System");
             Console.WriteLine();
 
             // 5) Static Constructor: it is never called here. Calling the static method is the first use
@@ -22,9 +17,7 @@ namespace Session05
 
             // 4) Static Field: the counter belongs to the class, so it can be read
             //    by the class name even before any shipment object exists
-            Console.WriteLine(doubleLine);
-            Console.WriteLine("Creating Shipments...");
-            Console.WriteLine(doubleLine);
+            DeliveryUtilities.PrintSystemTitle("Creating Shipments...");
             Console.WriteLine();
             Console.WriteLine($"Total Shipments Created : {totalBeforeCreation}");
             Console.WriteLine();
@@ -60,9 +53,7 @@ namespace Session05
 
             // e) Print all shipment details
             //    Each object runs its own implementation of the abstract PrintShipment()
-            Console.WriteLine(doubleLine);
-            Console.WriteLine("Delivery Center");
-            Console.WriteLine(doubleLine);
+            DeliveryUtilities.PrintSystemTitle();
             Console.WriteLine();
 
             center.PrintAllShipments();
@@ -73,7 +64,7 @@ namespace Session05
             DeliveryReport report = new DeliveryReport();
 
             Console.WriteLine();
-            Console.WriteLine(doubleLine);
+            DeliveryUtilities.PrintSeparator();
             Console.WriteLine();
             Console.WriteLine("Tracking Status");
 
@@ -88,7 +79,7 @@ namespace Session05
             IInsurable[] insurables = { standard, express, international };
 
             Console.WriteLine();
-            Console.WriteLine(doubleLine);
+            DeliveryUtilities.PrintSeparator();
             Console.WriteLine();
             Console.WriteLine("Insurance");
 
@@ -99,7 +90,7 @@ namespace Session05
             }
 
             Console.WriteLine();
-            Console.WriteLine(doubleLine);
+            DeliveryUtilities.PrintSeparator();
             Console.WriteLine();
             Console.WriteLine("Interface Polymorphism Demonstrated Successfully.");
 
@@ -107,9 +98,7 @@ namespace Session05
 
             // 1) Object Copying: reference assignment vs. an actual copy
             Console.WriteLine();
-            Console.WriteLine(doubleLine);
-            Console.WriteLine("Object Copying");
-            Console.WriteLine(doubleLine);
+            DeliveryUtilities.PrintSystemTitle("Object Copying");
             Console.WriteLine();
 
             // Assignment copies the reference only: both variables point to the same object
@@ -146,9 +135,7 @@ namespace Session05
 
             // 2) Shallow Copy: a new Shipment object that shares the same DeliveryAddress
             Console.WriteLine();
-            Console.WriteLine(singleLine);
-            Console.WriteLine("Shallow Copy");
-            Console.WriteLine(singleLine);
+            DeliveryUtilities.PrintSystemTitle("Shallow Copy", '-');
             Console.WriteLine();
 
             Shipment shallowCopy = shipment1.ShallowCopy();
@@ -171,9 +158,7 @@ namespace Session05
 
             // 3) Deep Copy: a new Shipment object with its own new DeliveryAddress
             Console.WriteLine();
-            Console.WriteLine(singleLine);
-            Console.WriteLine("Deep Copy");
-            Console.WriteLine(singleLine);
+            DeliveryUtilities.PrintSystemTitle("Deep Copy", '-');
             Console.WriteLine();
 
             // The shallow copy demo changed the original city to Giza, so set it back first
@@ -196,6 +181,16 @@ namespace Session05
             // Two different shipments, two different addresses
             Console.WriteLine($"Same Shipment Object        : {ReferenceEquals(shipment1, deepCopy)}");
             Console.WriteLine($"Same DeliveryAddress Object : {ReferenceEquals(shipment1.Destination, deepCopy.Destination)}");
+
+            // 7) Static Class: DeliveryUtilities is used on the class name, no object is created
+            Console.WriteLine();
+            DeliveryUtilities.PrintSystemTitle("Static Utilities");
+            Console.WriteLine();
+            DeliveryUtilities.PrintSystemTitle("Delivery Center", '-');
+            Console.WriteLine();
+
+            // 4 = the three shipments + the one created by CopyShipment()
+            Console.WriteLine($"Total Shipments Created : {Shipment.GetTotalShipmentsCreated()}");
         }
     }
 }
