@@ -11,6 +11,8 @@ namespace Session05.Practical
         public CompletedShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination)
             : base(trackingCode, description, weight, deliveryFee, destination)
         {
+            // Starting status, the same as the sentence in GetTrackingStatus()
+            TrackingStatus = "Delivered";
         }
 
         #endregion
@@ -51,7 +53,10 @@ namespace Session05.Practical
         // Implements the abstract method: a new CompletedShipment with the same data
         public override Shipment CopyShipment()
         {
-            return new CompletedShipment(TrackingCode, Description, Weight, DeliveryFee, Destination);
+            return new CompletedShipment(TrackingCode, Description, Weight, DeliveryFee, Destination)
+            {
+                TrackingStatus = TrackingStatus   // the constructor does not receive the status
+            };
         }
 
         #endregion

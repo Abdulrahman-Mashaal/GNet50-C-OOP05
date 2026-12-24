@@ -16,6 +16,8 @@ namespace Session05.Practical
             : base(trackingCode, description, weight, deliveryFee, destination)
         {
             ExtraFee = extraFee;
+            // Starting status, the same as the sentence in GetTrackingStatus()
+            TrackingStatus = "Out For Delivery";
         }
 
         #endregion
@@ -73,7 +75,10 @@ namespace Session05.Practical
         // Implements the abstract method: a new ExpressShipment with the same data
         public override Shipment CopyShipment()
         {
-            return new ExpressShipment(TrackingCode, Description, Weight, DeliveryFee, Destination, ExtraFee);
+            return new ExpressShipment(TrackingCode, Description, Weight, DeliveryFee, Destination, ExtraFee)
+            {
+                TrackingStatus = TrackingStatus   // the constructor does not receive the status
+            };
         }
 
         #endregion

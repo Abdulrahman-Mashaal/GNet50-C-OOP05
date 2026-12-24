@@ -182,6 +182,22 @@ namespace Session05
             Console.WriteLine($"Same Shipment Object        : {ReferenceEquals(shipment1, deepCopy)}");
             Console.WriteLine($"Same DeliveryAddress Object : {ReferenceEquals(shipment1.Destination, deepCopy.Destination)}");
 
+            // 8) Extension Methods: called like normal Shipment methods,
+            //    but they are written in the ShipmentExtensions class
+            Console.WriteLine();
+            DeliveryUtilities.PrintSystemTitle("Extension Methods");
+            Console.WriteLine();
+
+            // SH001 starts as Ready; SH002 is already Out For Delivery and SH003 is Delivered
+            standard.UpdateTrackingStatus("In Transit");
+
+            Console.WriteLine(standard.GetSummary());
+            Console.WriteLine(express.GetSummary());
+            Console.WriteLine(international.GetSummary());
+            Console.WriteLine();
+            Console.WriteLine($"{standard.TrackingCode} Is Delivered : {standard.IsDelivered()}");
+            Console.WriteLine($"{international.TrackingCode} Is Delivered : {international.IsDelivered()}");
+
             // 7) Static Class: DeliveryUtilities is used on the class name, no object is created
             Console.WriteLine();
             DeliveryUtilities.PrintSystemTitle("Static Utilities");

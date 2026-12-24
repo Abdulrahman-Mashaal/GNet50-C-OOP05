@@ -24,6 +24,7 @@ namespace Session05.Practical
         private decimal _weight;
         private decimal _deliveryFee;
         private DeliveryAddress _destination;
+        private string _trackingStatus;
         #endregion
 
         #region Constructors
@@ -56,6 +57,7 @@ namespace Session05.Practical
             _weight = 1;
             _deliveryFee = 50;
             _destination = new DeliveryAddress("Unknown", "Unknown", 0);
+            _trackingStatus = "Ready";
 
             // Assign through the properties so the validation rules apply
             TrackingCode = trackingCode;
@@ -132,6 +134,19 @@ namespace Session05.Practical
             }
         }
 
+        // Current status: "Ready", "In Transit", "Out For Delivery" or "Delivered".
+        // protected setter -> child classes can set their starting status,
+        // other code changes it through UpdateTrackingStatus()
+        public string TrackingStatus
+        {
+            get { return _trackingStatus; }
+            protected set
+            {
+                if (!string.IsNullOrWhiteSpace(value))
+                    _trackingStatus = value;
+            }
+        }
+
         // Abstract property: no body here, every shipment type calculates its own cost.
         // A child class that does not override it will not compile (CS0534)
         public abstract decimal EstimatedCost { get; }
@@ -165,6 +180,12 @@ namespace Session05.Practical
         {
             if (newFee > 0)
                 DeliveryFee = newFee;
+        }
+
+        // Changes the tracking status; an empty status is ignored
+        public void UpdateTrackingStatus(string newStatus)
+        {
+            TrackingStatus = newStatus;
         }
 
         // Method overloading: same name, different parameter lists.

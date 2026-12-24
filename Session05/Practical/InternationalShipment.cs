@@ -21,6 +21,8 @@ namespace Session05.Practical
             _destinationCountry = "Unknown";   // valid default
             DestinationCountry = destinationCountry;
             CustomsFee = customsFee;
+            // Starting status, the same as the sentence in GetTrackingStatus()
+            TrackingStatus = "Delivered";
         }
 
         #endregion
@@ -100,7 +102,10 @@ namespace Session05.Practical
         // Implements the abstract method: a new InternationalShipment with the same data
         public override Shipment CopyShipment()
         {
-            return new InternationalShipment(TrackingCode, Description, Weight, DeliveryFee, Destination, DestinationCountry, CustomsFee);
+            return new InternationalShipment(TrackingCode, Description, Weight, DeliveryFee, Destination, DestinationCountry, CustomsFee)
+            {
+                TrackingStatus = TrackingStatus   // the constructor does not receive the status
+            };
         }
 
         #endregion

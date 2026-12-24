@@ -57,7 +57,10 @@ namespace Session05.Practical
         // Implements the abstract method: a new StandardShipment with the same data
         public override Shipment CopyShipment()
         {
-            return new StandardShipment(TrackingCode, Description, Weight, DeliveryFee, Destination);
+            return new StandardShipment(TrackingCode, Description, Weight, DeliveryFee, Destination)
+            {
+                TrackingStatus = TrackingStatus   // the constructor does not receive the status
+            };
         }
 
         #endregion

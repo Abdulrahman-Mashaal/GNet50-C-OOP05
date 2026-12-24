@@ -37,7 +37,10 @@ namespace Session05.Practical
         // Overrides the inherited version, so the copy keeps its real type: a new PriorityInternationalShipment with the same data
         public override Shipment CopyShipment()
         {
-            return new PriorityInternationalShipment(TrackingCode, Description, Weight, DeliveryFee, Destination, DestinationCountry, CustomsFee);
+            return new PriorityInternationalShipment(TrackingCode, Description, Weight, DeliveryFee, Destination, DestinationCountry, CustomsFee)
+            {
+                TrackingStatus = TrackingStatus   // the constructor does not receive the status
+            };
         }
 
         #endregion
