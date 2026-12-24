@@ -147,6 +147,12 @@ namespace Session05.Practical
         // A child class that does not override it will not compile (CS0534)
         public abstract void PrintShipment();
 
+        // Object copying: creates a NEW shipment object with the same data as this one.
+        // Abstract because Shipment itself cannot be created with "new":
+        // each shipment type creates a new object of its own type.
+        // Compare with: Shipment shipment2 = shipment1;   // copies the reference only, no new object
+        public abstract Shipment CopyShipment();
+
         #endregion
     }
 }

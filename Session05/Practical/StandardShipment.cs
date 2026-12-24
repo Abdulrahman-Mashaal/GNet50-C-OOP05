@@ -54,6 +54,12 @@ namespace Session05.Practical
             return EstimatedCost * 0.05m;
         }
 
+        // Implements the abstract method: a new StandardShipment with the same data
+        public override Shipment CopyShipment()
+        {
+            return new StandardShipment(TrackingCode, Description, Weight, DeliveryFee, Destination);
+        }
+
         #endregion
     }
 }

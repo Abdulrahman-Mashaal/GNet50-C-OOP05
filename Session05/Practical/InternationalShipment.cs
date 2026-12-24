@@ -97,6 +97,12 @@ namespace Session05.Practical
             Console.WriteLine($"Customs Fee        : {CustomsFee} EGP");
         }
 
+        // Implements the abstract method: a new InternationalShipment with the same data
+        public override Shipment CopyShipment()
+        {
+            return new InternationalShipment(TrackingCode, Description, Weight, DeliveryFee, Destination, DestinationCountry, CustomsFee);
+        }
+
         #endregion
     }
 }

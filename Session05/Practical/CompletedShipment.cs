@@ -48,6 +48,12 @@ namespace Session05.Practical
             return $"Shipment {TrackingCode} has been Delivered.";
         }
 
+        // Implements the abstract method: a new CompletedShipment with the same data
+        public override Shipment CopyShipment()
+        {
+            return new CompletedShipment(TrackingCode, Description, Weight, DeliveryFee, Destination);
+        }
+
         #endregion
     }
 }

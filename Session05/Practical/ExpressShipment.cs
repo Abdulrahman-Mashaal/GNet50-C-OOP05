@@ -70,6 +70,12 @@ namespace Session05.Practical
             return EstimatedCost * 0.08m;
         }
 
+        // Implements the abstract method: a new ExpressShipment with the same data
+        public override Shipment CopyShipment()
+        {
+            return new ExpressShipment(TrackingCode, Description, Weight, DeliveryFee, Destination, ExtraFee);
+        }
+
         #endregion
     }
 }

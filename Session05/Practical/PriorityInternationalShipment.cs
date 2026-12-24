@@ -34,6 +34,12 @@ namespace Session05.Practical
             Console.WriteLine("Clearance: Priority");
         }
 
+        // Overrides the inherited version, so the copy keeps its real type: a new PriorityInternationalShipment with the same data
+        public override Shipment CopyShipment()
+        {
+            return new PriorityInternationalShipment(TrackingCode, Description, Weight, DeliveryFee, Destination, DestinationCountry, CustomsFee);
+        }
+
         #endregion
     }
 }
