@@ -172,6 +172,13 @@ namespace Session05.Practical
                 DeliveryFee = newFee;
         }
 
+        // Partial method implementation: declared and called in Shipment.Tracking.cs.
+        // Both files are parts of the same Shipment class, so the compiler connects them
+        partial void OnTrackingStatusChanged(string newStatus)
+        {
+            Console.WriteLine($"Tracking status changed to: {newStatus}");
+        }
+
         // Method overloading: same name, different parameter lists.
         // The compiler picks the version from the arguments (static binding)
 

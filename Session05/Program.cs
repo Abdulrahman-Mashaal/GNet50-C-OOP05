@@ -190,6 +190,7 @@ namespace Session05
 
             // SH001 starts as Ready; SH002 is already Out For Delivery and SH003 is Delivered
             standard.UpdateTrackingStatus("In Transit");
+            Console.WriteLine();
 
             Console.WriteLine(standard.GetSummary());
             Console.WriteLine(express.GetSummary());
@@ -197,6 +198,14 @@ namespace Session05
             Console.WriteLine();
             Console.WriteLine($"{standard.TrackingCode} Is Delivered : {standard.IsDelivered()}");
             Console.WriteLine($"{international.TrackingCode} Is Delivered : {international.IsDelivered()}");
+
+            // 9) Partial Class: UpdateTrackingStatus() and GetTrackingStatus() are in Shipment.Tracking.cs,
+            //    TrackingCode is in Shipment.cs, but they are used as one class
+            Console.WriteLine();
+            DeliveryUtilities.PrintSystemTitle("Tracking Status");
+            Console.WriteLine();
+            standard.UpdateTrackingStatus("Out For Delivery");
+            Console.WriteLine(standard.GetTrackingStatus());
 
             // 7) Static Class: DeliveryUtilities is used on the class name, no object is created
             Console.WriteLine();
@@ -207,6 +216,14 @@ namespace Session05
 
             // 4 = the three shipments + the one created by CopyShipment()
             Console.WriteLine($"Total Shipments Created : {Shipment.GetTotalShipmentsCreated()}");
+
+            // 10) Partial Method: UpdateTrackingStatus() (Shipment.Tracking.cs) calls
+            //     OnTrackingStatusChanged(), whose body is in Shipment.cs
+            Console.WriteLine();
+            DeliveryUtilities.PrintSystemTitle("Partial Method");
+            Console.WriteLine();
+            standard.UpdateTrackingStatus("Delivered");
+            Console.WriteLine($"{standard.TrackingCode} Is Delivered : {standard.IsDelivered()}");
         }
     }
 }

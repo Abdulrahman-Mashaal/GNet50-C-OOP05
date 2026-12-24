@@ -44,10 +44,20 @@ namespace Session05.Practical
             }
         }
 
-        // Changes the tracking status; an empty status is ignored
+        // Partial method declaration: no body here, the implementation is in Shipment.cs.
+        // It is always private and returns void. If no part of the class implemented it,
+        // the compiler would remove the call below and the program would still work
+        partial void OnTrackingStatusChanged(string newStatus);
+
+        // Changes the tracking status.
+        // An empty status or the current status is ignored, because nothing changes
         public void UpdateTrackingStatus(string newStatus)
         {
+            if (string.IsNullOrWhiteSpace(newStatus) || newStatus == TrackingStatus)
+                return;
+
             TrackingStatus = newStatus;
+            OnTrackingStatusChanged(newStatus);
         }
 
         #endregion
