@@ -168,6 +168,16 @@ namespace Session05.Practical
             return (Shipment)this.MemberwiseClone();
         }
 
+        // Deep copy: a new shipment that also gets its own new DeliveryAddress.
+        // The other fields are value types or strings (a string never changes after it is created),
+        // so DeliveryAddress is the only nested object that needs its own copy
+        public Shipment DeepCopy()
+        {
+            Shipment copy = (Shipment)this.MemberwiseClone();
+            copy.Destination = new DeliveryAddress(Destination.City, Destination.Street, Destination.BuildingNumber);
+            return copy;
+        }
+
         #endregion
     }
 }

@@ -140,6 +140,34 @@ namespace Session05
             // Two different shipments, one address
             Console.WriteLine($"Same Shipment Object        : {ReferenceEquals(shipment1, shallowCopy)}");
             Console.WriteLine($"Same DeliveryAddress Object : {ReferenceEquals(shipment1.Destination, shallowCopy.Destination)}");
+
+            // 3) Deep Copy: a new Shipment object with its own new DeliveryAddress
+            Console.WriteLine();
+            Console.WriteLine(singleLine);
+            Console.WriteLine("Deep Copy");
+            Console.WriteLine(singleLine);
+            Console.WriteLine();
+
+            // The shallow copy demo changed the original city to Giza, so set it back first
+            shipment1.Destination.City = "Cairo";
+
+            Shipment deepCopy = shipment1.DeepCopy();
+
+            Console.WriteLine($"Original Shipment Address : {shipment1.Destination.City}");
+            Console.WriteLine($"Copied Shipment Address   : {deepCopy.Destination.City}");
+            Console.WriteLine();
+
+            // Each shipment has its own address object -> the original is not affected
+            Console.WriteLine("Changing copied shipment address...");
+            deepCopy.Destination.City = "Giza";
+            Console.WriteLine();
+            Console.WriteLine($"Original Shipment Address : {shipment1.Destination.City}");
+            Console.WriteLine($"Copied Shipment Address   : {deepCopy.Destination.City}");
+            Console.WriteLine();
+
+            // Two different shipments, two different addresses
+            Console.WriteLine($"Same Shipment Object        : {ReferenceEquals(shipment1, deepCopy)}");
+            Console.WriteLine($"Same DeliveryAddress Object : {ReferenceEquals(shipment1.Destination, deepCopy.Destination)}");
         }
     }
 }
