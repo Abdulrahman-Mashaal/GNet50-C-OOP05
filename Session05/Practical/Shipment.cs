@@ -13,7 +13,8 @@ namespace Session05.Practical
         // static -> belongs to the Shipment class, not to one object:
         // there is only one copy, shared between all shipments of every type.
         // Accessed by the class name: Shipment.TotalShipmentsCreated
-        public static int TotalShipmentsCreated = 0;
+        // Its starting value is set in the static constructor
+        public static int TotalShipmentsCreated;
 
         #endregion
 
@@ -26,6 +27,15 @@ namespace Session05.Practical
         #endregion
 
         #region Constructors
+
+        // Static constructor: no access modifier and no parameters, and it cannot be called manually.
+        // The runtime calls it once, automatically, before the first shipment object is created
+        // or the first static member of Shipment is used
+        static Shipment()
+        {
+            TotalShipmentsCreated = 0;
+            Console.WriteLine("Shipment System Initialized");
+        }
 
         // protected -> an abstract class is never created with "new",
         // so its constructors are only called by child classes through base(...)

@@ -9,13 +9,23 @@ namespace Session05
             string doubleLine = new string('=', 42);
             string singleLine = new string('-', 42);
 
+            Console.WriteLine(doubleLine);
+            Console.WriteLine("Smart Delivery Management System");
+            Console.WriteLine(doubleLine);
+            Console.WriteLine();
+
+            // 5) Static Constructor: it is never called here. Reading the counter is the first use
+            //    of the Shipment class, so the runtime runs the static constructor just before it
+            int totalBeforeCreation = Shipment.TotalShipmentsCreated;
+            Console.WriteLine();
+
             // 4) Static Field: the counter belongs to the class, so it can be read
             //    by the class name even before any shipment object exists
             Console.WriteLine(doubleLine);
             Console.WriteLine("Creating Shipments...");
             Console.WriteLine(doubleLine);
             Console.WriteLine();
-            Console.WriteLine($"Total Shipments Created : {Shipment.TotalShipmentsCreated}");
+            Console.WriteLine($"Total Shipments Created : {totalBeforeCreation}");
             Console.WriteLine();
 
             // a) Create one StandardShipment
